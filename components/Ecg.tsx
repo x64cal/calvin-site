@@ -1,7 +1,8 @@
-// A live cardiac-monitor trace. One beat is drawn at a fixed size and tiled
-// into a strip; two identical strips scroll left forever for a seamless loop.
+// A real cardiac-monitor trace: the waveform sits still and a bright sweep
+// cursor travels left to right, with a short blank "erase" gap just ahead of
+// it, the way a hospital monitor rewrites each pass.
 
-function stripPath(beats: number, beatWidth: number, base: number) {
+function wavePath(beats: number, beatWidth: number, base: number) {
   let x = 0;
   const d: string[] = [`M0 ${base}`];
   for (let i = 0; i < beats; i++) {
@@ -22,25 +23,13 @@ function stripPath(beats: number, beatWidth: number, base: number) {
 }
 
 export default function Ecg() {
-  const { d, width } = stripPath(10, 190, 80);
-  const strip = (
-    <svg
-      className="ecg-strip"
-      viewBox={`0 0 ${width} 120`}
-      width={width}
-      height={120}
-      preserveAspectRatio="none"
-      aria-hidden="true"
-    >
-      <path d={d} />
-    </svg>
-  );
+  const { d, width } = wavePath(7, 190, 80);
   return (
     <div className="ecg" aria-hidden="true">
-      <div className="ecg-track">
-        {strip}
-        {strip}
-      </div>
+      <svg className="ecg-line" viewBox={`0 0 ${width} 120`} preserveAspectRatio="none">
+        <path d={d} />
+      </svg>
+      <span className="ecg-sweep" />
     </div>
   );
 }
