@@ -19,6 +19,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
           rel="stylesheet"
         />
+        <link
+          rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/vs2015.min.css"
+        />
+        <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.addEventListener('DOMContentLoaded',function(){try{window.hljs&&hljs.highlightAll()}catch(e){}});",
+          }}
+        />
       </head>
       <body>
         <header className="site-header">
