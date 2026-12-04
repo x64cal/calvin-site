@@ -1,24 +1,26 @@
 import { site } from "@/lib/site";
 
-// Hospital-style ID badge. Edit the lines below as your role changes.
+// Patient-monitor vitals card. Stands in for a hospital ID badge: same job
+// (who I am, at a glance) in the language of the gear at the bedside.
 export default function Badge() {
-  const initials = site.name
-    .split(" ")
-    .map((w) => w[0])
-    .join("");
   return (
-    <div className="badge" aria-label={`ID badge for ${site.name}`}>
-      <div className="badge-clip" aria-hidden="true" />
-      <div className="badge-top">
-        <span>Staff</span>
-        <span>NOC</span>
+    <aside className="vcard" aria-label={`Status card for ${site.name}`}>
+      <div className="vcard-top">
+        <span>ST. JOSEPH · NOC</span>
+        <b>● LIVE</b>
       </div>
-      <div className="badge-photo" aria-hidden="true">
-        {initials}
+      <div className="vcard-num">
+        <div className="lab">Heart rate</div>
+        <div className="n">
+          72<small> bpm</small>
+        </div>
       </div>
-      <p className="badge-name">{site.name}</p>
-      <p className="badge-role">Certified Nursing Assistant</p>
-      <dl className="badge-meta">
+      <div className="vcard-trace" aria-hidden="true">
+        <svg viewBox="0 0 268 62" preserveAspectRatio="none">
+          <path d="M0 34 H60 l6 0 l5 -20 l6 38 l5 -18 H150 l6 0 l5 -20 l6 38 l5 -18 H268" />
+        </svg>
+      </div>
+      <dl className="vcard-meta">
         <div>
           <dt>Unit</dt>
           <dd>Long-term care</dd>
@@ -28,7 +30,6 @@ export default function Badge() {
           <dd>EMT, Spring 2027</dd>
         </div>
       </dl>
-      <div className="badge-code" aria-hidden="true" />
-    </div>
+    </aside>
   );
 }

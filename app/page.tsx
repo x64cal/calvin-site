@@ -30,11 +30,17 @@ export default function Home() {
         <Ecg />
         <div className="hero-inner">
           <div className="hero-text">
+            <div className="vitals" aria-hidden="true">
+              <span>HR <b>72</b></span>
+              <span>SpO2 <b>99%</b></span>
+              <span>BP <b>118/76</b></span>
+              <span>SHIFT <b>NOC</b></span>
+            </div>
             <Status />
             <h1>
               Calvin
               <br />
-              Spear
+              <span className="glow">Spear</span>
             </h1>
             <p className="lede">
               Healthcare worker who also writes code. Headed for the ER, building things along the way.
