@@ -53,15 +53,6 @@ export const experience = [
       "Document care and follow infection control and resident rights standards",
     ],
   },
-  {
-    title: "Food Server",
-    org: "Lifespark Senior Living",
-    dates: "Jun 2026 to Oct 2026",
-    points: [
-      "Served meals to senior living residents",
-      "Completed training in dementia care, resident rights, and food safety",
-    ],
-  },
 ];
 
 export const education = [
