@@ -253,7 +253,16 @@ main { padding: clamp(40px, 7vw, 88px) 0 96px; }
 .prose :not(pre) > code { background: var(--panel2); padding: 1px 6px; border-radius: 4px; font-family: var(--mono); font-size: .9em; color: var(--cyan); }
 .prose pre { position: relative; background: #1e1e1e; border: 1px solid #2b2b2b; padding: 46px 18px 18px; border-radius: 10px; overflow-x: auto; box-shadow: 0 16px 40px -22px rgba(0,0,0,.7); }
 .prose pre::before { content: ""; position: absolute; top: 16px; left: 18px; width: 12px; height: 12px; border-radius: 50%; background: #ff5f56; box-shadow: 20px 0 0 #ffbd2e, 40px 0 0 #27c93f; }
-.prose pre::after { content: "oled_stats.py"; position: absolute; top: 15px; right: 18px; font-family: var(--mono); font-size: .72rem; color: #8a8a8a; letter-spacing: .02em; }
+.prose pre::after { content: "code"; position: absolute; top: 15px; right: 18px; font-family: var(--mono); font-size: .72rem; color: #8a8a8a; letter-spacing: .02em; }
+.prose pre:has(.language-python)::after { content: "python"; }
+.prose pre:has(.language-bash)::after { content: "bash"; }
+.prose pre:has(.language-ini)::after { content: "service"; }
+.prose pre:has(.language-swift)::after { content: "swift"; }
+.prose pre:has(.language-js)::after, .prose pre:has(.language-javascript)::after { content: "javascript"; }
+.prose pre:has(.language-ts)::after, .prose pre:has(.language-typescript)::after { content: "typescript"; }
+.prose pre:has(.language-json)::after { content: "json"; }
+.prose pre:has(.language-html)::after { content: "html"; }
+.prose pre:has(.language-css)::after { content: "css"; }
 .prose pre code { background: none; padding: 0; font-family: var(--mono); font-size: .92em; }
 .prose img { max-width: 100%; border-radius: 10px; }
 .back { display: inline-block; margin-bottom: 28px; text-decoration: none; font-weight: 500; }

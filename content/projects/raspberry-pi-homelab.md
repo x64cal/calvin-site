@@ -51,7 +51,63 @@ while True:
     time.sleep(2)
 ```
 
-Run it as a `systemd` service and the stats come up on their own every time the Pi boots.
+### Getting it running
+
+Enable the I2C bus, find the screen on it, and install the two libraries:
+
+```bash
+# turn on the I2C bus
+sudo raspi-config nonint do_i2c 0
+
+# find the screen on the bus (you're looking for 0x3c)
+sudo i2cdetect -y 1
+
+# the two libraries the script uses
+pip install luma.oled psutil
+```
+
+To make it come up on boot, drop it in a `systemd` service:
+
+```ini
+# /etc/systemd/system/oled-stats.service
+[Unit]
+Description=Pironman 5 OLED stats
+After=multi-user.target
+
+[Service]
+ExecStart=/usr/bin/python3 /home/pi/oled_stats.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Then `sudo systemctl enable --now oled-stats` and the stats are there every time the Pi boots.
+
+### Putting live data on it
+
+The stats above are all local, so there's no API key involved. If you want to throw something from the web on the screen, like the weather, that is where an API comes in. You keep the key in an environment variable so it never sits in the code:
+
+```python
+import os
+import requests
+
+# set it once in your shell: export WEATHER_KEY="your-key"
+# (grab a free key from openweathermap.org)
+KEY = os.environ["WEATHER_KEY"]
+CITY = "Appleton,US"
+
+def weather():
+    r = requests.get(
+        "https://api.openweathermap.org/data/2.5/weather",
+        params={"q": CITY, "appid": KEY, "units": "imperial"},
+        timeout=5,
+    )
+    d = r.json()
+    return f"{d['name']} {d['main']['temp']:.0f}F"
+```
+
+Then drop `weather()` into the draw loop like any other line.
 
 ## What I learned
 
