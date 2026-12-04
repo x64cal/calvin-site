@@ -1,73 +1,57 @@
-# calvin-site
+# 🩺 calvin-site
 
-My personal site: resume, projects, milestones, and notes. Built with Next.js, hosted on GitHub Pages.
+My personal site, where the medicine and the code both live. Resume, projects, milestones, and notes, with a look built to feel like a patient monitor.
 
-## Run it locally
+### ▶️ **[x64cal.github.io/calvin-site](https://x64cal.github.io/calvin-site/)**
 
-1. Install Node.js 20 or newer.
-2. In this folder, run `npm install`.
-3. Run `npm run dev` and open http://localhost:3000.
+---
 
-## Add things
+## ✨ What's on it
 
-Everything lives in `content/` as markdown files. Copy an existing file, rename it, and edit the top part.
+- 🫀 A home page with a live "what I'm probably doing" status (keyed to my shift schedule), a vitals card with a drifting heart rate, and an SBAR handoff that introduces me in the format nurses use at shift change
+- 📂 **Projects** — the tools and apps I've built, medical and tech
+- 🗓️ **Milestones** — the road from CNA to RN, certs and jobs and school
+- 📝 **Notes** — short pieces on where I'm headed and what I'm learning
+- 📄 A resume page, all driven from one data file
 
-**New project** in `content/projects/my-project.md`:
+## 🎨 The look
 
-```
+A dark "Monitor" theme: phosphor cyan, an animated ECG trace in the hero, a live vitals card, and an ER tracking board for the projects. Light-touch where it counts, techy where it earns it.
+
+## 🧩 How it's organized
+
+Everything is content, so adding to the site takes a minute:
+
+- Site info, resume, skills, and the About page live in `lib/site.ts`
+- Each **project**, **milestone**, and **note** is a markdown file in `content/`
+
+**New project** → `content/projects/my-project.md`:
+
+```md
 ---
 title: My project
 date: 2027-02-01
-summary: One sentence about what it is.
-type: tech        (tech or clinical)
-status: active    (active, shipped, paused, or idea)
-tags: [Swift, Python]
-link: https://github.com/...   (optional)
+summary: One line about it.
+type: tech        # tech or clinical
+status: active    # active, shipped, paused, idea
+tags: [Swift, macOS]
 ---
 
-Write about it here. Use ## for headings and - for bullets.
+The write-up goes here. Code blocks get a VS Code style automatically.
 ```
 
-**New milestone** in `content/milestones/emt-license.md`. `status` is `done`, `in progress`, or `planned`:
+Milestones and notes follow the same pattern in their folders.
 
-```
----
-title: Wisconsin EMT license
-date: 2027-06-01
-status: done
-summary: Passed the NREMT.
----
-```
+## 🛠️ Run it locally
 
-**New note** in `content/blog/my-note.md`: same format as a project, minus `type` and `status`.
+1. Install Node.js 20 or newer
+2. `npm install`
+3. `npm run dev`, then open http://localhost:3000
 
-Projects show up on the home page and the Projects page as an ER-style tracking board. `type` sets the Tech or Clinical label and `status` sets the colored dot.
+## 🚀 Tech & deploy
 
-To change a milestone from planned to done, edit its `status` line.
+Built with **Next.js** (App Router) and TypeScript, exported as a fully static site and hosted free on **GitHub Pages**. Markdown is parsed with gray-matter and remark, code is highlighted with highlight.js, and every push to `main` redeploys automatically.
 
-## Edit your info
+## 📄 License
 
-`lib/site.ts` holds your name, email, LinkedIn, the SBAR handoff on the home page, certifications, experience, education, and skills.
-
-To add a downloadable resume, put a file named `resume.pdf` in `public/`. The download button shows up on its own.
-
-## Put it online (GitHub Pages)
-
-1. Create a new repo on GitHub, for example `calvin-site`.
-2. Push this folder to it:
-   ```
-   git init
-   git add .
-   git commit -m "First version"
-   git branch -M main
-   git remote add origin https://github.com/YOUR-USERNAME/calvin-site.git
-   git push -u origin main
-   ```
-3. On GitHub, go to the repo's **Settings > Pages**, and under **Source** pick **GitHub Actions**.
-4. Every push to `main` rebuilds the site. It shows up at `https://YOUR-USERNAME.github.io/calvin-site/`.
-
-## Custom domain later
-
-1. Buy the domain (Cloudflare, Namecheap, or Porkbun all work).
-2. In **Settings > Pages**, enter the domain under **Custom domain** and follow GitHub's DNS steps.
-3. In `.github/workflows/deploy.yml`, change `BASE_PATH: /${{ github.event.repository.name }}` to `BASE_PATH: ""`.
+Personal project by Calvin Spear. Code is free to learn from; the writing and personal content are mine. ⚕️💻
