@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Field EMS</title>
+<meta name="description" content="Style direction 3 for Calvin Spear's site: a rugged field-EMS look with trauma red and safety amber." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d12f26'/%3E%3Cpath d='M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z' fill='white'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#15171a; --panel:#1e2125; --panel2:#262a2f; --line:#343a40;
+    --ink:#f2f0ec; --dim:#a4aab0; --red:#e23125; --amber:#f6a81f; --steel:#4a5663;
+    --cond:"Barlow Condensed",system-ui,sans-serif; --body:"Barlow",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 clamp(16px,4vw,36px)}
+  .chevron{height:8px;background:repeating-linear-gradient(135deg,var(--amber) 0 22px,#111 22px 44px)}
+  header.bar{background:var(--bg);border-bottom:1px solid var(--line)}
+  header.bar .wrap{display:flex;align-items:center;justify-content:space-between;min-height:62px;gap:16px;flex-wrap:wrap}
+  .brand{font-family:var(--cond);font-weight:800;font-size:1.4rem;letter-spacing:.02em;text-transform:uppercase}
+  .brand b{color:var(--red)}
+  nav{display:flex;gap:2px;flex-wrap:wrap;font-family:var(--cond);font-weight:600;font-size:1.02rem;text-transform:uppercase;letter-spacing:.03em}
+  nav a{color:var(--dim);text-decoration:none;padding:6px 11px;border-radius:5px}
+  nav a.on,nav a:hover{color:var(--ink);background:var(--panel2)}
+  /* hero */
+  .hero{position:relative;overflow:hidden;background:var(--bg);border-bottom:3px solid var(--red);
+    background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px);background-size:100% 26px}
+  .hero-in{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;padding:clamp(44px,7vw,84px) 0}
+  .status{display:inline-flex;align-items:center;gap:10px;font-family:var(--cond);font-weight:600;font-size:1.05rem;text-transform:uppercase;letter-spacing:.05em;color:var(--amber);margin-bottom:18px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(226,49,37,.25);animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+  h1{font-family:var(--cond);font-weight:800;font-size:clamp(4rem,13vw,9rem);line-height:.82;letter-spacing:.005em;text-transform:uppercase;margin:0 0 20px}
+  h1 span{color:var(--red)}
+  .lede{font-size:clamp(1.1rem,2vw,1.35rem);color:var(--dim);max-width:34ch;margin:0 0 26px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap;font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+  .btn{padding:12px 20px;border-radius:6px;text-decoration:none;border:2px solid var(--ink);color:var(--ink);font-size:1.02rem}
+  .btn.p{background:var(--red);border-color:var(--red);color:#fff}
+  /* unit placard (badge replacement) */
+  .placard{width:260px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 22px 50px -20px rgba(0,0,0,.7)}
+  .pl-top{background:var(--red);color:#fff;font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:11px 16px;display:flex;justify-content:space-between;font-size:1rem}
+  .pl-body{padding:16px}
+  .pl-unit{font-family:var(--cond);font-weight:800;font-size:2.6rem;line-height:1;text-transform:uppercase;margin:0 0 2px}
+  .pl-sub{color:var(--amber);font-family:var(--cond);font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin:0 0 14px}
+  .pl-meta{display:grid;gap:8px;font-size:.92rem}
+  .pl-meta div{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px;color:var(--dim)}
+  .pl-meta b{color:var(--ink);font-weight:600}
+  .pl-strip{height:8px;background:repeating-linear-gradient(135deg,var(--amber) 0 14px,#111 14px 28px)}
+  /* sections */
+  section.blk{padding:clamp(44px,7vw,80px) 0}
+  .ey{font-family:var(--cond);font-weight:700;font-size:1rem;text-transform:uppercase;letter-spacing:.08em;color:var(--red);margin:0 0 8px}
+  .h2{font-family:var(--cond);font-weight:800;font-size:clamp(2rem,4vw,2.8rem);text-transform:uppercase;letter-spacing:.01em;margin:0 0 4px}
+  .sub{color:var(--dim);margin:0 0 24px}
+  .sbar{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+  .sbar-row{display:grid;grid-template-columns:84px 1fr;border-bottom:1px solid var(--line)}
+  .sbar-row:last-child{border-bottom:0}
+  .sl{display:flex;align-items:center;justify-content:center;font-family:var(--cond);font-weight:800;font-size:2.6rem;color:#fff;background:var(--red)}
+  .sbar-row:nth-child(even) .sl{background:var(--steel)}
+  .sb{padding:18px 22px}.sb h3{font-family:var(--cond);font-weight:700;font-size:1.15rem;text-transform:uppercase;letter-spacing:.03em;margin:0 0 3px}.sb p{margin:0;color:var(--ink)}
+  /* board */
+  .board{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+  .bh{display:flex;justify-content:space-between;padding:13px 20px;font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.03em;border-bottom:1px solid var(--line)}
+  .bh span:last-child{color:var(--dim)}
+  .brow{display:grid;grid-template-columns:50px 1fr 96px 110px;gap:16px;align-items:center;padding:15px 20px;border-top:1px solid var(--line)}
+  .rm{font-family:var(--cond);font-weight:800;font-size:1.5rem;color:var(--amber)}
+  .bmain strong{font-weight:600}.bmain p{margin:2px 0 0;color:var(--dim);font-size:.9rem}
+  .ty{font-family:var(--cond);font-weight:700;font-size:.85rem;text-transform:uppercase;padding:3px 10px;border-radius:4px;background:#3a2a1a;color:var(--amber);justify-self:start}
+  .st{display:inline-flex;align-items:center;gap:8px;font-family:var(--cond);font-weight:600;text-transform:uppercase;font-size:.95rem;color:var(--dim)}
+  .pip{width:9px;height:9px;border-radius:50%}.pa{background:#4bd07a;box-shadow:0 0 0 3px rgba(75,208,122,.2)}.pp{background:var(--amber)}
+  @media(max-width:780px){.hero-in{grid-template-columns:1fr;gap:36px}.brow{grid-template-columns:38px 1fr;row-gap:6px}.ty,.st{display:none}}
+</style>
+</head>
+<body>
+<div class="chevron"></div>
+<header class="bar"><div class="wrap"><span class="brand">Calvin Spear<b> / CNA</b></span>
+<nav><a class="on">About</a><a>Resume</a><a>Projects</a><a>Milestones</a><a>Notes</a></nav></div></header>
+
+<div class="hero"><div class="wrap"><div class="hero-in">
+  <div>
+    <span class="status"><span class="dot"></span>On shift — CNA at St. Joseph</span>
+    <h1>Calvin<br><span>Spear</span></h1>
+    <p class="lede">Healthcare worker who also writes code. Headed for the ER, building things along the way.</p>
+    <div class="btns"><a class="btn p">View resume</a><a class="btn">Email me</a></div>
+  </div>
+  <div class="placard">
+    <div class="pl-top"><span>Staff</span><span>NOC</span></div>
+    <div class="pl-body">
+      <p class="pl-unit">Calvin Spear</p>
+      <p class="pl-sub">Certified Nursing Assistant</p>
+      <div class="pl-meta"><div><span>Unit</span><b>Long-term care</b></div><div><span>Next</span><b>EMT, Spring 2027</b></div></div>
+    </div>
+    <div class="pl-strip"></div>
+  </div>
+</div></div></div>
+
+<section class="blk"><div class="wrap">
+  <p class="ey">Handoff</p>
+  <h2 class="h2">Handoff report</h2><p class="sub">Who I am, in the format nurses use at shift change.</p>
+  <div class="sbar">
+    <div class="sbar-row"><div class="sl">S</div><div class="sb"><h3>Situation</h3><p>Certified Nursing Assistant working overnight shifts at St. Joseph Residence in New London, Wisconsin.</p></div></div>
+    <div class="sbar-row"><div class="sl">B</div><div class="sb"><h3>Background</h3><p>Nursing Assistant graduate from Fox Valley Technical College, BLS certified, with a self-taught programming background.</p></div></div>
+    <div class="sbar-row"><div class="sl">A</div><div class="sb"><h3>Assessment</h3><p>Steady on nights, good with residents and families, quick with new systems. Starting EMT in spring 2027.</p></div></div>
+    <div class="sbar-row"><div class="sl">R</div><div class="sb"><h3>Recommendation</h3><p>On track for an ER tech role, then the FVTC Nursing ADN and work as an emergency or trauma RN.</p></div></div>
+  </div>
+</div></section>
+
+<section class="blk" style="padding-top:0"><div class="wrap">
+  <p class="ey">Projects</p>
+  <h2 class="h2">Projects</h2><p class="sub">What I'm building.</p>
+  <div class="board">
+    <div class="bh"><span>Project board</span><span>4 on board, 3 active</span></div>
+    <div class="brow"><span class="rm">01</span><div class="bmain"><strong>This website</strong><p>Resume, projects, and milestones, built with Next.js.</p></div><span class="ty">Tech</span><span class="st"><span class="pip pa"></span>Active</span></div>
+    <div class="brow"><span class="rm">02</span><div class="bmain"><strong>Apple Silicon multi-tool</strong><p>A native macOS utility in Swift. My first Swift project.</p></div><span class="ty">Tech</span><span class="st"><span class="pip pp"></span>On hold</span></div>
+    <div class="brow"><span class="rm">03</span><div class="bmain"><strong>Raspberry Pi homelab</strong><p>A Pi in a Pironman 5 case with a custom OLED display.</p></div><span class="ty">Tech</span><span class="st"><span class="pip pa"></span>Active</span></div>
+    <div class="brow"><span class="rm">04</span><div class="bmain"><strong>Reverse engineering lab</strong><p>Taking compiled software apart to see how it works.</p></div><span class="ty">Tech</span><span class="st"><span class="pip pa"></span>Active</span></div>
+  </div>
+</div></section>
+</body>
+</html>

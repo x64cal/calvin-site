@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Monitor</title>
+<meta name="description" content="Style direction 2 for Calvin Spear's site: a full patient-monitor look, dark with phosphor readouts." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c8372d'/%3E%3Cpath d='M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z' fill='white'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#070d11; --panel:#0d161c; --panel2:#101e26; --line:#1d2f39;
+    --ink:#e7f1f3; --dim:#7f98a3; --cyan:#4fe3cf; --lime:#a6f05a; --amber:#f5b445; --red:#ff5a4d;
+    --disp:"Space Grotesk",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--disp);font-size:16px;line-height:1.6;
+    background-image:radial-gradient(circle at 50% -10%,rgba(79,227,207,.06),transparent 55%),linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+    background-size:auto,22px 22px,22px 22px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 clamp(16px,4vw,36px)}
+  .mono{font-family:var(--mono)}
+  header.bar{border-bottom:1px solid var(--line);background:rgba(7,13,17,.8)}
+  header.bar .wrap{display:flex;align-items:center;justify-content:space-between;min-height:58px;gap:16px;flex-wrap:wrap}
+  .brand{font-weight:700;font-size:1.02rem;letter-spacing:.01em}
+  .brand b{color:var(--cyan)}
+  nav{display:flex;gap:4px;flex-wrap:wrap;font-family:var(--mono);font-size:.82rem}
+  nav a{color:var(--dim);text-decoration:none;padding:6px 10px;border-radius:5px}
+  nav a.on,nav a:hover{color:var(--cyan);background:var(--panel2)}
+  /* hero as monitor */
+  .hero{border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;padding:clamp(40px,7vw,80px) 0}
+  .vitals{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:.78rem;color:var(--dim);margin-bottom:24px}
+  .vitals b{color:var(--cyan)}
+  .status{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:.85rem;color:var(--cyan);margin-bottom:18px;text-transform:uppercase;letter-spacing:.06em}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 10px 1px var(--red);animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+  h1{font-size:clamp(3.2rem,9vw,6.4rem);line-height:.92;letter-spacing:-.03em;margin:0 0 20px;font-weight:600}
+  h1 em{font-style:normal;color:var(--cyan);text-shadow:0 0 24px rgba(79,227,207,.35)}
+  .lede{color:var(--dim);font-size:clamp(1.05rem,2vw,1.28rem);max-width:32ch;margin:0 0 26px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap;font-family:var(--mono)}
+  .btn{padding:11px 18px;border-radius:7px;font-weight:500;text-decoration:none;border:1px solid var(--line);color:var(--ink);font-size:.9rem}
+  .btn.p{background:var(--cyan);color:#04120f;border-color:var(--cyan);font-weight:600}
+  /* trace panel (badge replacement: vitals card) */
+  .card{width:270px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 24px 60px -24px rgba(0,0,0,.8)}
+  .card-top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.72rem;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--dim)}
+  .card-top b{color:var(--red)}
+  .bignum{padding:14px 16px 6px}
+  .bignum .lab{font-family:var(--mono);font-size:.68rem;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+  .bignum .n{font-family:var(--mono);font-size:2.6rem;font-weight:600;color:var(--lime);line-height:1;text-shadow:0 0 18px rgba(166,240,90,.3)}
+  .bignum .n small{font-size:1rem;color:var(--dim)}
+  .trace{height:64px;margin:4px 0 6px;position:relative;overflow:hidden}
+  .trace svg{width:100%;height:64px}
+  .trace path{fill:none;stroke:var(--cyan);stroke-width:2;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 4px rgba(79,227,207,.6))}
+  .meta{font-family:var(--mono);font-size:.76rem;padding:8px 16px 16px;display:grid;gap:7px}
+  .meta div{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:7px;color:var(--dim)}
+  .meta b{color:var(--ink);font-weight:500}
+  /* sbar */
+  section.blk{padding:clamp(44px,7vw,80px) 0}
+  .ey{font-family:var(--mono);font-size:.74rem;color:var(--cyan);text-transform:uppercase;letter-spacing:.1em;margin:0 0 10px}
+  .h2{font-size:clamp(1.6rem,3vw,2.1rem);font-weight:600;margin:0 0 4px;letter-spacing:-.02em}
+  .sub{color:var(--dim);margin:0 0 24px}
+  .sbar{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+  .sbar-row{display:grid;grid-template-columns:80px 1fr;border-bottom:1px solid var(--line)}
+  .sbar-row:last-child{border-bottom:0}
+  .sl{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:2rem;font-weight:600;color:var(--cyan);background:var(--panel2);text-shadow:0 0 16px rgba(79,227,207,.3)}
+  .sb{padding:18px 22px}.sb h3{font-size:.78rem;margin:0 0 5px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}.sb p{margin:0;color:var(--ink)}
+  /* board */
+  .board{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+  .bh{display:flex;justify-content:space-between;padding:13px 20px;font-family:var(--mono);font-size:.82rem;border-bottom:1px solid var(--line);color:var(--dim)}
+  .brow{display:grid;grid-template-columns:48px 1fr 92px 108px;gap:16px;align-items:center;padding:15px 20px;border-top:1px solid var(--line)}
+  .rm{font-family:var(--mono);font-size:1.2rem;color:var(--cyan)}
+  .bmain strong{font-weight:600}.bmain p{margin:2px 0 0;color:var(--dim);font-size:.88rem}
+  .ty{font-family:var(--mono);font-size:.72rem;padding:3px 9px;border-radius:4px;background:#0c2a33;color:var(--cyan);justify-self:start}
+  .st{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.82rem;color:var(--dim)}
+  .pip{width:8px;height:8px;border-radius:50%}.pa{background:var(--lime);box-shadow:0 0 8px var(--lime)}.pp{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+  @media(max-width:780px){.hero-in{grid-template-columns:1fr;gap:36px}.brow{grid-template-columns:36px 1fr;row-gap:6px}.ty,.st{display:none}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><span class="brand">Calvin Spear<b> / CNA</b></span>
+<nav><a class="on">ABOUT</a><a>RESUME</a><a>PROJECTS</a><a>MILESTONES</a><a>NOTES</a></nav></div></header>
+
+<div class="hero"><div class="wrap"><div class="hero-in">
+  <div>
+    <div class="vitals"><span>HR <b>72</b></span><span>SpO2 <b>99%</b></span><span>BP <b>118/76</b></span><span>SHIFT <b>NOC</b></span></div>
+    <span class="status"><span class="dot"></span>On shift — CNA at St. Joseph</span>
+    <h1>Calvin<br><em>Spear</em></h1>
+    <p class="lede">Healthcare worker who also writes code. Headed for the ER, building things along the way.</p>
+    <div class="btns"><a class="btn p">View resume</a><a class="btn">Email me</a></div>
+  </div>
+  <div class="card">
+    <div class="card-top"><span>ST. JOSEPH · NOC</span><b>● LIVE</b></div>
+    <div class="bignum"><div class="lab">Heart rate</div><div class="n">72<small> bpm</small></div></div>
+    <div class="trace"><svg viewBox="0 0 270 64" preserveAspectRatio="none"><path d="M0 34 H60 l6 0 l5 -20 l6 38 l5 -18 H150 l6 0 l5 -20 l6 38 l5 -18 H270"/></svg></div>
+    <div class="meta"><div><span>UNIT</span><b>Long-term care</b></div><div><span>NEXT</span><b>EMT, Spring 2027</b></div></div>
+  </div>
+</div></div></div>
+
+<section class="blk"><div class="wrap">
+  <p class="ey">// handoff</p>
+  <h2 class="h2">Handoff report</h2><p class="sub">Who I am, in the format nurses use at shift change.</p>
+  <div class="sbar">
+    <div class="sbar-row"><div class="sl">S</div><div class="sb"><h3>Situation</h3><p>Certified Nursing Assistant working overnight shifts at St. Joseph Residence in New London, Wisconsin.</p></div></div>
+    <div class="sbar-row"><div class="sl">B</div><div class="sb"><h3>Background</h3><p>Nursing Assistant graduate from Fox Valley Technical College, BLS certified, with a self-taught programming background.</p></div></div>
+    <div class="sbar-row"><div class="sl">A</div><div class="sb"><h3>Assessment</h3><p>Steady on nights, good with residents and families, quick with new systems. Starting EMT in spring 2027.</p></div></div>
+    <div class="sbar-row"><div class="sl">R</div><div class="sb"><h3>Recommendation</h3><p>On track for an ER tech role, then the FVTC Nursing ADN and work as an emergency or trauma RN.</p></div></div>
+  </div>
+</div></section>
+
+<section class="blk" style="padding-top:0"><div class="wrap">
+  <p class="ey">// projects</p>
+  <h2 class="h2">Projects</h2><p class="sub">What I'm building.</p>
+  <div class="board">
+    <div class="bh"><span>PROJECT BOARD</span><span>4 on board · 3 active</span></div>
+    <div class="brow"><span class="rm">01</span><div class="bmain"><strong>This website</strong><p>Resume, projects, and milestones, built with Next.js.</p></div><span class="ty">TECH</span><span class="st"><span class="pip pa"></span>Active</span></div>
+    <div class="brow"><span class="rm">02</span><div class="bmain"><strong>Apple Silicon multi-tool</strong><p>A native macOS utility in Swift. My first Swift project.</p></div><span class="ty">TECH</span><span class="st"><span class="pip pp"></span>On hold</span></div>
+    <div class="brow"><span class="rm">03</span><div class="bmain"><strong>Raspberry Pi homelab</strong><p>A Pi in a Pironman 5 case with a custom OLED display.</p></div><span class="ty">TECH</span><span class="st"><span class="pip pa"></span>Active</span></div>
+    <div class="brow"><span class="rm">04</span><div class="bmain"><strong>Reverse engineering lab</strong><p>Taking compiled software apart to see how it works.</p></div><span class="ty">TECH</span><span class="st"><span class="pip pa"></span>Active</span></div>
+  </div>
+</div></section>
+</body>
+</html>
