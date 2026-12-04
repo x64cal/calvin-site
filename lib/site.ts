@@ -12,12 +12,13 @@ export const site = {
 
 // The About page. Each string is a paragraph. Edit freely.
 export const about = {
-  lead: "How a kid who taught himself to code ended up headed for the ER.",
+  lead: "Raised on computers, turned toward medicine by the road.",
   paragraphs: [
-    "I got into computers young. Around 2011 I was playing Minecraft and saw someone flying around on a server. I asked how, and the answer was that you either code it yourself or pay someone to do it. I couldn't pay, so I taught myself Java and figured it out. That was the start. I spent years after that messing with code, running servers, taking games apart to see how they worked, and building whatever caught my attention.",
-    "Somewhere along the way the field changed under me. AI got good enough that a lot of the hands-on programming I loved started feeling automated, and honestly it left me uneasy about where all of it is heading. I still know the stuff and I still tinker, but I didn't want to spend my life behind a screen chasing something that felt like it was pulling away from people instead of toward them.",
-    "What actually turned me was the road. I've watched motorcycle crashes hurt people close to me, I lost a friend to one, and in July 2026 I went down hard myself and ended up having surgery on my leg. Being on the patient side of it stuck with me. I walked away from something I probably shouldn't have, and I came out of it wanting to be the person who shows up for someone on their worst day.",
-    "So now I'm pointed at medicine. CNA today, EMT this spring, nursing after that, and I'm aiming for emergency and trauma care. Same obsessive, figure-it-out-myself streak I had as a kid, just aimed at people now instead of blocks on a screen.",
+    "I grew up around computers. Back in 2011 my dad was working on his master's in computer science, and he taught me to program while I was still a kid. Most kids my age were just playing games. I was learning how the games were built. I spent years after that writing code, running servers, and taking things apart to see how they worked, and I got good at it.",
+    "When I finished high school in 2022 and started college, AI was taking off fast. Watching it reshape the field I grew up in was strange. The thing I had spent my whole life getting good at was suddenly something a machine could do, and it made me stop and ask what I actually wanted to build my life around.",
+    "Then the road changed everything. My friend Damyen was killed in a motorcycle crash with a semi. Losing him like that put something in me, and I started working toward becoming an EMT so I could be the person who shows up when it goes wrong.",
+    "While I was heading into EMT training, I got hit by a semi on my own bike. Same kind of crash that took Damyen, and I walked away from it. I spent months in physical therapy rebuilding my leg, and the whole time I kept thinking about my surgeon. The work they did on me was incredible, and it settled it for me. I want to be part of that, the kind of care that hands someone their life back the way mine was handed back to me.",
+    "So that is where I am headed. CNA now, EMT this spring, nursing after that, aiming for emergency and trauma care. And I am not leaving the tech behind. The people who understand both the medicine and the machines are going to build the next generation of ER tools, and I plan to be one of them.",
   ],
 };
 
