@@ -3,7 +3,7 @@ title: Hydra
 date: 2026-11-10
 summary: A native macOS toolkit in SwiftUI. OpenPGP encryption, hashing, network tools, and more, all in one app with no accounts or servers.
 type: tech
-status: active
+status: shipped
 tags: [Swift, macOS, encryption]
 ---
 

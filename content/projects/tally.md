@@ -3,7 +3,7 @@ title: Tally
 date: 2026-11-15
 summary: A native macOS budget and income tracker built in SwiftUI. 50/30/20 budgeting, a live dashboard, and everything stored locally in one file.
 type: tech
-status: active
+status: shipped
 tags: [Swift, macOS, Finance]
 ---
 

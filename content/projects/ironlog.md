@@ -3,7 +3,7 @@ title: Ironlog
 date: 2026-12-04
 summary: An open-source training and nutrition log anyone can use, free. Protein, lifts, bodyweight and habits, saved on your own device.
 type: tech
-status: active
+status: shipped
 tags: [Open source, JavaScript, Health]
 ---
 

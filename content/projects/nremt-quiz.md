@@ -3,7 +3,7 @@ title: NREMT Quiz
 date: 2026-12-04
 summary: A free, open-source NREMT practice quiz for EMT students. All five exam domains with an explanation on every answer.
 type: clinical
-status: active
+status: shipped
 tags: [Open source, JavaScript, EMS]
 ---
 

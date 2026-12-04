@@ -3,7 +3,7 @@ title: ECG Rhythm Trainer
 date: 2026-12-04
 summary: A free, open-source tool for learning to read ECG rhythm strips. Generated strips, quiz mode, and the tells behind every answer.
 type: clinical
-status: active
+status: shipped
 tags: [Open source, JavaScript, EMS]
 ---
 
