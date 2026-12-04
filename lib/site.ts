@@ -59,5 +59,16 @@ export const education = [
 
 export const skills = {
   clinical: ["Vital signs", "Patient transfers", "Activities of daily living", "Dementia care", "Infection control", "BLS"],
-  tech: ["Swift", "Python", "Java", "Linux", "Raspberry Pi", "Computer hardware"],
+  tech: ["C++", "C#", "Swift", "Python", "Java", "Linux", "Raspberry Pi", "Computer hardware"],
+  reversing: [
+    "x86/x64 assembly",
+    "Windows internals and WinAPI",
+    "Process memory analysis",
+    "Pointer chains and data structures",
+    "Pattern and signature scanning",
+    "DLL injection and function hooking",
+    "IDA, Ghidra, x64dbg",
+    "Cheat Engine",
+    "ReClass",
+  ],
 };

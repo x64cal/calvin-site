@@ -87,6 +87,16 @@ export default function Resume() {
                 ))}
               </div>
             </div>
+            <div>
+              <h3 style={{ marginBottom: 10 }}>Reverse engineering</h3>
+              <div className="tags">
+                {skills.reversing.map((s) => (
+                  <span className="tag" key={s}>
+                    {s}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
       </div>
