@@ -5,7 +5,7 @@ summary: I spent my whole life getting good at code, then picked a different dir
 tags: [Path]
 ---
 
-People who know my background ask me this a lot. I grew up writing code, I'm genuinely good at it, and I could have kept going that way. So why am I working nights as a CNA instead.
+People who know my background ask me this a lot, and a lot of them were shocked when I switched. I was always the kid who was good with computers, so to everyone around me medicine came out of nowhere. I grew up writing code, I'm genuinely good at it, and I could have kept going that way. So why am I working nights as a CNA instead.
 
 Part of it is honest timing. I watched AI get good at the exact thing I spent years learning, fast, and it made me stop and ask what I actually wanted to spend my life doing. Sitting at a desk building software that a model might write for free in a year or two was not it.
 
