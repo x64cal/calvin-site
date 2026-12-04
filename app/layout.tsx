@@ -4,7 +4,7 @@ import Nav from "@/components/Nav";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { default: `${site.name}`, template: `%s | ${site.name}` },
+  title: { default: `${site.name} | CNA`, template: `%s | ${site.name}` },
   description: `${site.name}: ${site.role}. Resume, projects, milestones, and notes from healthcare and tech.`,
 };
 
@@ -12,6 +12,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <head>
+        <link rel="icon" href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/favicon.svg`} type="image/svg+xml" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link

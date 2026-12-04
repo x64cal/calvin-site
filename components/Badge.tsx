@@ -25,7 +25,7 @@ export default function Badge() {
         </div>
         <div>
           <dt>Next</dt>
-          <dd>EMT, Jan 2027</dd>
+          <dd>EMT, Spring 2027</dd>
         </div>
       </dl>
       <div className="badge-code" aria-hidden="true" />

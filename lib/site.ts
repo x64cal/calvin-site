@@ -6,7 +6,7 @@ export const site = {
   location: "Appleton, Wisconsin",
   email: "calvinmspear@gmail.com",
   linkedin: "https://www.linkedin.com/in/calvin-spear-8bb764317",
-  github: "", // add your GitHub profile URL here
+  github: "https://github.com/x64cal",
   resumePdf: "/resume.pdf", // drop a resume.pdf into /public to enable the download button
 };
 
@@ -38,7 +38,6 @@ export const sbar = {
 export const certifications = [
   { name: "Certified Nursing Assistant (CNA)", issuer: "Wisconsin Nurse Aide Registry", date: "Dec 2026" },
   { name: "BLS Provider (CPR and AED)", issuer: "American Heart Association", date: "Jun 2026, expires Jun 2028" },
-  { name: "CompTIA A+", issuer: "CompTIA", date: "" },
 ];
 
 export const experience = [
