@@ -336,3 +336,6 @@ main { padding: clamp(40px, 7vw, 88px) 0 96px; }
 /* About page lead */
 .about-lead { font-size: clamp(1.2rem, 2.4vw, 1.5rem); color: var(--muted); max-width: 40ch; margin: 14px 0 36px; line-height: 1.35; }
 .prose p { max-width: var(--measure); margin: 0 0 1.3em; }
+
+/* Live status dot: red and pulsing only while on shift, calm otherwise. */
+.status.is-off .dot { background: rgba(243, 246, 247, 0.55); box-shadow: none; animation: none; }

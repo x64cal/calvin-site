@@ -6,6 +6,7 @@ import ProjectBoard from "@/components/ProjectBoard";
 import Timeline from "@/components/Timeline";
 import Ecg from "@/components/Ecg";
 import Badge from "@/components/Badge";
+import Status from "@/components/Status";
 
 const rows = [
   { letter: "S", title: "Situation", text: sbar.situation },
@@ -29,10 +30,7 @@ export default function Home() {
         <Ecg />
         <div className="hero-inner">
           <div className="hero-text">
-            <p className="status">
-              <span className="dot" aria-hidden="true" />
-              On shift: nights as a CNA, EMT starts January
-            </p>
+            <Status />
             <h1>
               Calvin
               <br />
