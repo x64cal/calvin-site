@@ -10,6 +10,17 @@ export const site = {
   resumePdf: "/resume.pdf", // drop a resume.pdf into /public to enable the download button
 };
 
+// The About page. Each string is a paragraph. Edit freely.
+export const about = {
+  lead: "How a kid who taught himself to code ended up headed for the ER.",
+  paragraphs: [
+    "I got into computers young. Around 2011 I was playing Minecraft and saw someone flying around on a server. I asked how, and the answer was that you either code it yourself or pay someone to do it. I couldn't pay, so I taught myself Java and figured it out. That was the start. I spent years after that messing with code, running servers, taking games apart to see how they worked, and building whatever caught my attention.",
+    "Somewhere along the way the field changed under me. AI got good enough that a lot of the hands-on programming I loved started feeling automated, and honestly it left me uneasy about where all of it is heading. I still know the stuff and I still tinker, but I didn't want to spend my life behind a screen chasing something that felt like it was pulling away from people instead of toward them.",
+    "What actually turned me was the road. I've watched motorcycle crashes hurt people close to me, I lost a friend to one, and in July 2026 I went down hard myself and ended up having surgery on my leg. Being on the patient side of it stuck with me. I walked away from something I probably shouldn't have, and I came out of it wanting to be the person who shows up for someone on their worst day.",
+    "So now I'm pointed at medicine. CNA today, EMT this spring, nursing after that, and I'm aiming for emergency and trauma care. Same obsessive, figure-it-out-myself streak I had as a kid, just aimed at people now instead of blocks on a screen.",
+  ],
+};
+
 // The SBAR handoff on the home page. Keep each part to a sentence or two.
 export const sbar = {
   situation:
