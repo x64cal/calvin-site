@@ -3,6 +3,7 @@ import path from "path";
 import matter from "gray-matter";
 import { remark } from "remark";
 import html from "remark-html";
+import hljs from "highlight.js";
 
 // Every project, milestone, and blog post is a markdown file in /content.
 // To add one, copy an existing file, change the front matter, and write.
@@ -51,9 +52,42 @@ export function getEntry(kind: Kind, slug: string): Entry | undefined {
   return getEntries(kind).find((e) => e.slug === slug);
 }
 
+const decodeEntities = (s: string) =>
+  s
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, "&");
+
+// Syntax highlight at build time so the colors ship inside the HTML,
+// with no client-side script or CDN to fail.
+function highlightCode(htmlStr: string): string {
+  let s = htmlStr.replace(
+    /<pre><code class="language-([\w-]+)">([\s\S]*?)<\/code><\/pre>/g,
+    (_m, lang: string, code: string) => {
+      const raw = decodeEntities(code);
+      let value: string;
+      try {
+        value = hljs.getLanguage(lang)
+          ? hljs.highlight(raw, { language: lang, ignoreIllegals: true }).value
+          : hljs.highlightAuto(raw).value;
+      } catch {
+        value = hljs.highlightAuto(raw).value;
+      }
+      return `<pre><code class="hljs language-${lang}">${value}</code></pre>`;
+    }
+  );
+  s = s.replace(/<pre><code>([\s\S]*?)<\/code><\/pre>/g, (_m, code: string) => {
+    const value = hljs.highlightAuto(decodeEntities(code)).value;
+    return `<pre><code class="hljs">${value}</code></pre>`;
+  });
+  return s;
+}
+
 export async function toHtml(markdown: string): Promise<string> {
   const out = await remark().use(html).process(markdown);
-  return out.toString();
+  return highlightCode(out.toString());
 }
 
 export function formatDate(d: string, withDay = false): string {
