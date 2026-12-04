@@ -1,12 +1,10 @@
 ---
 title: Why I built this site
 date: 2026-12-04
-summary: A place to track where I'm headed in healthcare and what I build along the way.
+summary: One clean reference for my professional career, both the medicine and the tech.
 tags: [Meta]
 ---
 
-I work nights as a CNA, I'm starting EMT in January, and I'm working toward nursing. I also taught myself to code as a kid so I could mess with Minecraft servers, and I never stopped tinkering.
+I wanted one clean place that works as a reference for my professional career. My resume, my certs, the projects I build, and the milestones as I hit them, all in one spot I can point people to.
 
-Most people see one side or the other, so I wanted one place that shows both.
-
-I'll post milestones as I hit them, projects as I finish them, and short notes on things I learn, whether that's a skill from class, something from a shift, or a build that finally worked.
+Most of what's out there shows one side or the other, the healthcare or the code. This shows both, since that's the whole point of where I'm headed.
