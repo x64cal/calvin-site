@@ -1,0 +1,63 @@
+// Your personal info lives here. Edit this file to update the site everywhere.
+
+export const site = {
+  name: "Calvin Spear",
+  role: "CNA and EMT student",
+  location: "Appleton, Wisconsin",
+  email: "calvinmspear@gmail.com",
+  linkedin: "https://www.linkedin.com/in/calvin-spear-8bb764317",
+  github: "", // add your GitHub profile URL here
+  resumePdf: "/resume.pdf", // drop a resume.pdf into /public to enable the download button
+};
+
+// The SBAR handoff on the home page. Keep each part to a sentence or two.
+export const sbar = {
+  situation:
+    "Certified Nursing Assistant working overnight shifts at St. Joseph Residence in New London, Wisconsin.",
+  background:
+    "Nursing Assistant graduate from Fox Valley Technical College, BLS certified, with a self-taught programming background that started with Java and now includes Swift and Python.",
+  assessment:
+    "Steady on nights, good with residents and families, and quick with new systems and equipment. Starting EMT in spring 2027 and phlebotomy in summer 2027.",
+  recommendation:
+    "On track for an ER tech role, then the FVTC Nursing ADN and work as an emergency or trauma RN. Open to ER tech and patient care tech roles in the Fox Valley.",
+};
+
+export const certifications = [
+  { name: "Certified Nursing Assistant (CNA)", issuer: "Wisconsin Nurse Aide Registry", date: "Dec 2026" },
+  { name: "BLS Provider (CPR and AED)", issuer: "American Heart Association", date: "Jun 2026, expires Jun 2028" },
+  { name: "CompTIA A+", issuer: "CompTIA", date: "" },
+];
+
+export const experience = [
+  {
+    title: "Certified Nursing Assistant",
+    org: "St. Joseph Residence, New London, WI",
+    dates: "Nov 2026 to present",
+    points: [
+      "Provide overnight (NOC) resident care in a long-term care setting",
+      "Take and record vital signs and report changes in condition to nursing staff",
+      "Assist with mobility, transfers, repositioning, and fall prevention during rounds",
+      "Help residents with ADLs and support residents with dementia",
+      "Document care and follow infection control and resident rights standards",
+    ],
+  },
+  {
+    title: "Food Server",
+    org: "Lifespark Senior Living",
+    dates: "Jun 2026 to Oct 2026",
+    points: [
+      "Served meals to senior living residents",
+      "Completed training in dementia care, resident rights, and food safety",
+    ],
+  },
+];
+
+export const education = [
+  { school: "Fox Valley Technical College", detail: "Nursing Assistant (completed Fall 2026). EMT, Spring 2027. Nursing ADN prerequisites in progress." },
+  { school: "New London High School", detail: "Diploma, 2022" },
+];
+
+export const skills = {
+  clinical: ["Vital signs", "Patient transfers", "Activities of daily living", "Dementia care", "Infection control", "BLS"],
+  tech: ["Swift", "Python", "Java", "Linux", "Raspberry Pi", "Computer hardware"],
+};
