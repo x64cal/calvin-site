@@ -65,39 +65,27 @@ export default function Resume() {
         </section>
 
         <section>
-          <h2 style={{ marginBottom: 20 }}>Skills</h2>
-          <div className="skill-cols">
-            <div>
-              <h3 style={{ marginBottom: 10 }}>Clinical</h3>
-              <div className="tags">
-                {skills.clinical.map((s) => (
-                  <span className="tag" key={s}>
-                    {s}
-                  </span>
-                ))}
+          <h2 style={{ marginBottom: 12 }}>Skills</h2>
+          <dl className="skill-rows">
+            {[
+              { label: "Clinical", items: skills.clinical },
+              { label: "Tech", items: skills.tech },
+              { label: "Reverse engineering", items: skills.reversing },
+            ].map((group) => (
+              <div className="skill-row" key={group.label}>
+                <dt>{group.label}</dt>
+                <dd>
+                  <div className="tags">
+                    {group.items.map((s) => (
+                      <span className="tag" key={s}>
+                        {s}
+                      </span>
+                    ))}
+                  </div>
+                </dd>
               </div>
-            </div>
-            <div>
-              <h3 style={{ marginBottom: 10 }}>Tech</h3>
-              <div className="tags">
-                {skills.tech.map((s) => (
-                  <span className="tag" key={s}>
-                    {s}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <div>
-              <h3 style={{ marginBottom: 10 }}>Reverse engineering</h3>
-              <div className="tags">
-                {skills.reversing.map((s) => (
-                  <span className="tag" key={s}>
-                    {s}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
+            ))}
+          </dl>
         </section>
       </div>
     </>
