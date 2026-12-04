@@ -68,7 +68,8 @@ export default function Resume() {
           <h2 style={{ marginBottom: 12 }}>Skills</h2>
           <dl className="skill-rows">
             {[
-              { label: "Clinical", items: skills.clinical },
+              { label: "Patient care", items: skills.patientCare },
+              { label: "EMT skills", items: skills.emt },
               { label: "Tech", items: skills.tech },
               { label: "Reverse engineering", items: skills.reversing },
             ].map((group) => (

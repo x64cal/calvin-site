@@ -58,8 +58,17 @@ export const education = [
 ];
 
 export const skills = {
-  clinical: [
+  patientCare: [
     "Vital signs",
+    "SpO2 monitoring",
+    "Patient transfers",
+    "Activities of daily living",
+    "Dementia care",
+    "Infection control",
+    "BLS",
+    "AED",
+  ],
+  emt: [
     "Patient assessment",
     "Oxygen administration",
     "Bag-valve-mask ventilation",
@@ -67,14 +76,7 @@ export const skills = {
     "Bleeding control",
     "Splinting",
     "Spinal immobilization",
-    "AED",
-    "SpO2 monitoring",
     "Glucometry",
-    "Patient transfers",
-    "Activities of daily living",
-    "Dementia care",
-    "Infection control",
-    "BLS",
   ],
   tech: ["C++", "Python", "Swift", "Java", "Computer hardware", "Raspberry Pi", "Linux", "macOS", "Git", "Networking"],
   reversing: [
