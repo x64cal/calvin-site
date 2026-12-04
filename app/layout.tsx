@@ -3,9 +3,31 @@ import "./globals.css";
 import Nav from "@/components/Nav";
 import { site } from "@/lib/site";
 
+const SITE_URL = "https://x64cal.github.io/calvin-site";
+const DESC = "Healthcare worker who also writes code. Headed for the ER, building things along the way. Resume, projects, and notes from medicine and tech.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: { default: `${site.name} | CNA`, template: `%s | ${site.name}` },
-  description: `${site.name}: ${site.role}. Resume, projects, milestones, and notes from healthcare and tech.`,
+  description: DESC,
+  openGraph: {
+    title: `${site.name} — ${site.role}`,
+    description: DESC,
+    url: SITE_URL + "/",
+    siteName: site.name,
+    type: "website",
+    images: [{ url: `${SITE_URL}/og.png`, width: 1200, height: 630, alt: `${site.name}, ${site.role}` }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name} — ${site.role}`,
+    description: DESC,
+    images: [`${SITE_URL}/og.png`],
+  },
+};
+
+export const viewport = {
+  themeColor: "#070d11",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
