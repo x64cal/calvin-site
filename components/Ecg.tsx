@@ -1,6 +1,7 @@
-// A normal sinus rhythm strip that draws itself once on page load,
-// then trails off into a flat line toward the edge.
-function buildPath(beats: number, beatWidth: number, tail: number, base: number) {
+// A live cardiac-monitor trace. One beat is drawn at a fixed size and tiled
+// into a strip; two identical strips scroll left forever for a seamless loop.
+
+function stripPath(beats: number, beatWidth: number, base: number) {
   let x = 0;
   const d: string[] = [`M0 ${base}`];
   for (let i = 0; i < beats; i++) {
@@ -17,15 +18,29 @@ function buildPath(beats: number, beatWidth: number, tail: number, base: number)
     p(beatWidth, 0);
     x += beatWidth;
   }
-  d.push(`L${x + tail} ${base}`);
-  return { d: d.join(" "), width: x + tail };
+  return { d: d.join(" "), width: x };
 }
 
 export default function Ecg() {
-  const { d, width } = buildPath(5, 190, 420, 80);
-  return (
-    <svg className="ecg" viewBox={`0 0 ${width} 120`} preserveAspectRatio="none" aria-hidden="true">
-      <path d={d} pathLength={1} />
+  const { d, width } = stripPath(10, 190, 80);
+  const strip = (
+    <svg
+      className="ecg-strip"
+      viewBox={`0 0 ${width} 120`}
+      width={width}
+      height={120}
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path d={d} />
     </svg>
+  );
+  return (
+    <div className="ecg" aria-hidden="true">
+      <div className="ecg-track">
+        {strip}
+        {strip}
+      </div>
+    </div>
   );
 }
