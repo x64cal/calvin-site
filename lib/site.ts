@@ -58,8 +58,25 @@ export const education = [
 ];
 
 export const skills = {
-  clinical: ["Vital signs", "Patient transfers", "Activities of daily living", "Dementia care", "Infection control", "BLS"],
-  tech: ["C++", "C#", "Swift", "Python", "Java", "Linux", "Raspberry Pi", "Computer hardware"],
+  clinical: [
+    "Vital signs",
+    "Patient assessment",
+    "Oxygen administration",
+    "Bag-valve-mask ventilation",
+    "Airway management (OPA/NPA)",
+    "Bleeding control",
+    "Splinting",
+    "Spinal immobilization",
+    "AED",
+    "SpO2 monitoring",
+    "Glucometry",
+    "Patient transfers",
+    "Activities of daily living",
+    "Dementia care",
+    "Infection control",
+    "BLS",
+  ],
+  tech: ["C++", "Python", "Swift", "Java", "Computer hardware", "Raspberry Pi", "Linux", "macOS", "Git", "Networking"],
   reversing: [
     "x86/x64 assembly",
     "Windows internals and WinAPI",
