@@ -11,9 +11,10 @@ A practice quiz I built to study for the NREMT, then opened up so any EMT studen
 
 ## What it does
 
-- A quiz mode with shuffled answers, instant feedback, a running score and streak, and an explanation on every question
+- A quiz mode with shuffled answers, instant feedback, a running score and streak, and an explanation plus a memory hook on every question
 - A study mode that lays out every question with its answer and reasoning, grouped by topic
-- A filter to drill one domain or mix them all
+- A memory tab with the classic EMS mnemonics (SAMPLE, OPQRST, AVPU, DCAP-BTLS, FAST, and more), broken down letter by letter
+- Color-coded domains and a filter to drill one area or mix them all
 
 ## What it covers
 
