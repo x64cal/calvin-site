@@ -54,10 +54,11 @@ export function getEntry(kind: Kind, slug: string): Entry | undefined {
 
 const decodeEntities = (s: string) =>
   s
+    .replace(/&#x([0-9a-fA-F]+);/g, (_m, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_m, d) => String.fromCodePoint(parseInt(d, 10)))
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
     .replace(/&amp;/g, "&");
 
 // Syntax highlight at build time so the colors ship inside the HTML,
