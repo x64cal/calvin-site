@@ -12,6 +12,7 @@ A practice quiz I built for the CNA / nurse aide exam, in the same style as my N
 ## What it does
 
 - A quiz mode with shuffled answers, instant feedback, a running score and streak, and an explanation plus a "remember this" hook on every question
+- A "Phone an LPN" button that calls in one in-character hint per question, pointing you toward the answer without giving it away
 - No-repeat flow: questions you get right drop out of rotation until you clear the deck, and nothing repeats until the rest has come up. Progress saves on your device
 - A study mode that lays out every question with its answer and reasoning, grouped by topic
 - A memory tab with the aids worth knowing cold (RACE, PASS, PPE order, normal vitals, and more), broken down line by line
